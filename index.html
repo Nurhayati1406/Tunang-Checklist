@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Senarai Majlis Pertunangan — Buku Perancangan Eksklusif</title>
 
-  <!-- Google Fonts: Refined Serif for Headings & Clean Sans-Serif for Body -->
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond, Plus Jakarta Sans & Great Vibes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,23 +17,27 @@
       theme: {
         extend: {
           colors: {
-            ivory: '#FCF9F2',
-            parchment: '#F5EFE2',
-            gold: {
-              DEFAULT: '#C5A059',
-              light: '#DFC794',
-              dark: '#9E7B39',
+            backdrop: '#fdf5f7',
+            blush: {
+              DEFAULT: '#faeef2',
+              border: '#edd2dc',
+              soft: '#f6dfe7',
+            },
+            rose: {
+              dusty: '#c4748c',
+              deep: '#a85872',
+              dark: '#7d3c52',
             },
             sage: {
-              DEFAULT: '#2F4F4F',
-              light: '#4A6E6E',
-              pale: '#EBF0EE',
+              leaf: '#8ea693',
+              soft: '#e8efe9',
             },
-            charcoal: '#33302E',
+            ink: '#3a2d32',
           },
           fontFamily: {
             serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
             display: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
             sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
           },
         },
@@ -42,41 +46,40 @@
   </script>
 
   <style>
-    /* Base styling for luxury book presentation */
+    /* Soft Pink Editorial Backdrop */
     body {
-      background-color: #E7E2D8;
-      background-image: radial-gradient(#D5CEC0 0.75px, transparent 0.75px);
-      background-size: 20px 20px;
-      color: #33302E;
+      background-color: #fdf5f7;
+      background-image: radial-gradient(#edd2dc 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
+      color: #3a2d32;
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* A4 Book Page Container */
+    /* Crisp White A4-Proportioned Book Page */
     .book-page {
       width: 100%;
       max-width: 210mm;
       min-height: 297mm;
-      background-color: #FCF9F2;
+      background-color: #ffffff;
       position: relative;
       margin: 0 auto 2rem auto;
       box-shadow:
-        0 20px 45px -12px rgba(47, 79, 79, 0.16),
-        0 4px 12px -2px rgba(51, 48, 46, 0.08),
-        inset 0 0 60px rgba(197, 160, 89, 0.06);
+        0 20px 45px -12px rgba(168, 88, 114, 0.14),
+        0 4px 14px -2px rgba(58, 45, 50, 0.06);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
-    /* Double-line decorative gold border frame */
+    /* Refined Double-Line Rose Border Frame */
     .page-frame {
       position: relative;
       flex: 1;
-      margin: 14px;
-      border: 1.5px solid #C5A059;
-      padding: 6px;
+      margin: 12px;
+      border: 1.5px solid #edd2dc;
+      padding: 5px;
       display: flex;
       flex-direction: column;
     }
@@ -84,31 +87,31 @@
     .page-frame-inner {
       position: relative;
       flex: 1;
-      border: 0.75px solid rgba(197, 160, 89, 0.55);
-      padding: 28px 26px 24px 26px;
+      border: 0.75px solid rgba(196, 116, 140, 0.45);
+      padding: 24px 22px 20px 22px;
       display: flex;
       flex-direction: column;
     }
 
     @media (min-width: 640px) {
       .page-frame {
-        margin: 22px;
-        padding: 7px;
+        margin: 18px;
+        padding: 6px;
       }
       .page-frame-inner {
-        padding: 38px 42px 28px 42px;
+        padding: 32px 36px 24px 36px;
       }
     }
 
-    /* Dotted leader for Table of Contents */
+    /* Dotted Leader for Table of Contents */
     .toc-dots {
       flex: 1;
-      border-bottom: 1.5px dotted rgba(197, 160, 89, 0.7);
+      border-bottom: 1.5px dotted rgba(196, 116, 140, 0.55);
       margin: 0 10px 6px 10px;
       min-width: 20px;
     }
 
-    /* Subtle editable field styling */
+    /* Clean Editable Inputs */
     .editable-input {
       background: transparent;
       border: none;
@@ -118,51 +121,68 @@
       width: 100%;
     }
     .editable-input:hover {
-      border-bottom-color: rgba(197, 160, 89, 0.6);
-      background-color: rgba(197, 160, 89, 0.06);
+      border-bottom-color: rgba(196, 116, 140, 0.55);
+      background-color: rgba(250, 238, 242, 0.45);
     }
     .editable-input:focus {
-      border-bottom-color: #2F4F4F;
-      background-color: rgba(255, 255, 255, 0.7);
+      border-bottom-color: #a85872;
+      background-color: rgba(250, 238, 242, 0.75);
     }
 
-    /* Custom Checkbox */
-    .custom-checkbox {
+    /* Crisp Custom Pink Checkbox */
+    .pink-checkbox {
       appearance: none;
       -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
-      border: 1.5px solid #C5A059;
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid #c4748c;
       border-radius: 4px;
-      background-color: #FCF9F2;
+      background-color: #ffffff;
       cursor: pointer;
       position: relative;
       flex-shrink: 0;
       transition: all 0.15s ease;
     }
-    .custom-checkbox:checked {
-      background-color: #2F4F4F;
-      border-color: #2F4F4F;
+    .pink-checkbox:hover {
+      border-color: #a85872;
+      background-color: #faeef2;
     }
-    .custom-checkbox:checked::after {
+    .pink-checkbox:checked {
+      background-color: #c4748c;
+      border-color: #c4748c;
+    }
+    .pink-checkbox:checked::after {
       content: '';
       position: absolute;
-      left: 5px;
-      top: 1.5px;
+      left: 4.5px;
+      top: 1px;
       width: 5px;
-      height: 10px;
-      border: solid #FCF9F2;
+      height: 9.5px;
+      border: solid #ffffff;
       border-width: 0 2px 2px 0;
       transform: rotate(45deg);
     }
 
-    /* Book View mode hiding non-active pages */
+    /* Lined Keepsake Textarea for Page 6 */
+    .lined-textarea {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(237, 210, 220, 0.75) 27px,
+        rgba(237, 210, 220, 0.75) 28px
+      );
+      line-height: 28px;
+      padding-top: 2px;
+    }
+
+    /* Book View Mode */
     body.book-view .book-page {
       display: none;
     }
     body.book-view .book-page.active-page {
       display: flex;
-      animation: pageFadeIn 0.3s ease;
+      animation: pageFadeIn 0.28s ease;
     }
 
     @keyframes pageFadeIn {
@@ -170,14 +190,14 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Print / PDF Export Styles */
+    /* Print / A4 PDF Export Styles */
     @media print {
       @page {
         size: A4 portrait;
         margin: 0;
       }
       html, body {
-        background: #FCF9F2 !important;
+        background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
         print-color-adjust: exact !important;
@@ -219,32 +239,75 @@
 
 <body class="book-view min-h-screen pb-14">
 
-  <!-- ==================== FLOATING CONTROL BAR (HIDDEN IN PRINT) ==================== -->
-  <header class="no-print sticky top-0 z-40 w-full bg-sage/95 backdrop-blur-md text-ivory shadow-lg border-b border-gold/40">
-    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand / Title -->
+  <!-- ==================== REUSABLE INLINE SVG FLORAL SYMBOLS ==================== -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <!-- Delicate Corner Blossom & Sage Leaves -->
+      <g id="floral-corner">
+        <!-- Fine Sage Leaf Sprigs -->
+        <path d="M8 58 C12 40, 24 24, 48 12" stroke="#8ea693" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M18 42 C10 38, 8 30, 14 26 C20 28, 22 36, 18 42 Z" fill="#8ea693" fill-opacity="0.28" stroke="#8ea693" stroke-width="0.9"/>
+        <path d="M30 28 C26 18, 30 10, 38 10 C40 16, 36 24, 30 28 Z" fill="#8ea693" fill-opacity="0.28" stroke="#8ea693" stroke-width="0.9"/>
+        <path d="M44 16 C48 10, 56 8, 62 12 C58 18, 50 19, 44 16 Z" fill="#8ea693" fill-opacity="0.22" stroke="#8ea693" stroke-width="0.8"/>
+        <path d="M14 54 C10 60, 10 66, 14 70 C18 66, 19 59, 14 54 Z" fill="#8ea693" fill-opacity="0.22" stroke="#8ea693" stroke-width="0.8"/>
+        <!-- Soft Blush 5-Petal Blossom -->
+        <g transform="translate(22, 22)">
+          <ellipse cx="0" cy="-7" rx="4.2" ry="6.2" fill="#faeef2" stroke="#c4748c" stroke-width="0.9"/>
+          <ellipse cx="6.6" cy="-2.2" rx="4.2" ry="6.2" transform="rotate(72 6.6 -2.2)" fill="#faeef2" stroke="#c4748c" stroke-width="0.9"/>
+          <ellipse cx="4.1" cy="5.6" rx="4.2" ry="6.2" transform="rotate(144 4.1 5.6)" fill="#faeef2" stroke="#c4748c" stroke-width="0.9"/>
+          <ellipse cx="-4.1" cy="5.6" rx="4.2" ry="6.2" transform="rotate(216 -4.1 5.6)" fill="#faeef2" stroke="#c4748c" stroke-width="0.9"/>
+          <ellipse cx="-6.6" cy="-2.2" rx="4.2" ry="6.2" transform="rotate(288 -6.6 -2.2)" fill="#faeef2" stroke="#c4748c" stroke-width="0.9"/>
+          <circle cx="0" cy="0" r="2.6" fill="#c4748c" fill-opacity="0.7"/>
+        </g>
+        <!-- Small Rosebud -->
+        <circle cx="42" cy="14" r="3" fill="#f6dfe7" stroke="#c4748c" stroke-width="0.8"/>
+        <circle cx="13" cy="46" r="2.5" fill="#f6dfe7" stroke="#c4748c" stroke-width="0.8"/>
+      </g>
+
+      <!-- Subtle Floral Section Divider -->
+      <g id="floral-divider">
+        <line x1="0" y1="12" x2="68" y2="12" stroke="#edd2dc" stroke-width="1"/>
+        <line x1="132" y1="12" x2="200" y2="12" stroke="#edd2dc" stroke-width="1"/>
+        <!-- Left Sage Leaf -->
+        <path d="M88 12 C82 7, 75 7, 72 12 C75 17, 82 17, 88 12 Z" fill="#8ea693" fill-opacity="0.3" stroke="#8ea693" stroke-width="0.9"/>
+        <!-- Right Sage Leaf -->
+        <path d="M112 12 C118 7, 125 7, 128 12 C125 17, 118 17, 112 12 Z" fill="#8ea693" fill-opacity="0.3" stroke="#8ea693" stroke-width="0.9"/>
+        <!-- Center Blossom -->
+        <circle cx="100" cy="12" r="5" fill="#faeef2" stroke="#c4748c" stroke-width="1"/>
+        <circle cx="100" cy="12" r="1.8" fill="#a85872"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ==================== FLOATING SLEEK NAVIGATION BAR (HIDDEN IN PRINT) ==================== -->
+  <header class="no-print sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md text-ink shadow-sm border-b border-blush-border">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Auto-Save Indicator -->
       <div class="flex items-center gap-2.5">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gold/20 border border-gold/60 text-gold-light font-serif font-bold text-sm">S</span>
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-blush border border-blush-border text-rose-deep font-serif font-bold text-sm">S</span>
         <div>
-          <p class="font-serif text-sm sm:text-base font-semibold tracking-wide leading-tight">Senarai Majlis Pertunangan</p>
-          <p class="text-[11px] text-gold-light/90 hidden sm:block">Templat E-Buku &amp; Perancangan Majlis (Auto-Simpan)</p>
+          <p class="font-serif text-sm sm:text-base font-bold text-rose-deep leading-tight">Senarai Majlis Pertunangan</p>
+          <p id="saveIndicator" class="text-[11px] text-sage-leaf font-medium flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage-leaf inline-block"></span>
+            Disimpan automatik
+          </p>
         </div>
       </div>
 
       <!-- Controls -->
       <div class="flex flex-wrap items-center gap-2">
         <!-- View Mode Toggle -->
-        <div class="inline-flex rounded-lg bg-black/20 p-1 border border-gold/30 text-xs font-medium">
-          <button id="btnBookView" type="button" onclick="setViewMode('book')" class="px-3 py-1.5 rounded-md transition bg-gold text-charcoal font-semibold shadow-sm">
+        <div class="inline-flex rounded-lg bg-blush p-1 border border-blush-border text-xs font-medium">
+          <button id="btnBookView" type="button" onclick="setViewMode('book')" class="px-3 py-1.5 rounded-md transition bg-rose-dusty text-white font-semibold shadow-xs cursor-pointer">
             Paparan Buku
           </button>
-          <button id="btnAllView" type="button" onclick="setViewMode('all')" class="px-3 py-1.5 rounded-md transition text-ivory/90 hover:text-white">
-            Semua Muka Surat
+          <button id="btnAllView" type="button" onclick="setViewMode('all')" class="px-3 py-1.5 rounded-md transition text-rose-deep hover:text-rose-dark cursor-pointer">
+            Semua Halaman
           </button>
         </div>
 
         <!-- Print / Save PDF -->
-        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ivory text-sage hover:bg-parchment font-semibold text-xs sm:text-sm shadow transition cursor-pointer">
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-deep text-white hover:bg-rose-dark font-semibold text-xs sm:text-sm shadow-xs transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
           </svg>
@@ -252,29 +315,29 @@
         </button>
 
         <!-- Reset Data -->
-        <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-transparent border border-gold/50 text-gold-light hover:bg-gold/15 text-xs sm:text-sm transition cursor-pointer" title="Tetapkan semula kepada templat asal">
+        <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-white border border-blush-border text-rose-deep hover:bg-blush text-xs sm:text-sm font-medium transition cursor-pointer" title="Set semula data kepada templat asal">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span class="hidden sm:inline">Reset Data</span>
+          <span class="hidden sm:inline">Set Semula</span>
         </button>
       </div>
     </div>
 
     <!-- Book Navigation Bar (Only visible in Book View) -->
-    <div id="bookNavBar" class="bg-parchment/95 text-charcoal border-t border-gold/30 py-2 px-4">
+    <div id="bookNavBar" class="bg-backdrop/95 text-ink border-t border-blush-border py-2 px-4">
       <div class="max-w-3xl mx-auto flex items-center justify-between">
-        <button id="btnPrevPage" type="button" onclick="changePage(-1)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gold/60 bg-ivory hover:bg-gold/15 text-xs sm:text-sm font-medium text-sage disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-          <span>&larr;</span> Sebelum
+        <button id="btnPrevPage" type="button" onclick="changePage(-1)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blush-border bg-white hover:bg-blush text-xs sm:text-sm font-medium text-rose-deep disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+          <span>&larr;</span> Sebelumnya
         </button>
 
-        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-sage">
-          <span>Muka Surat <strong id="currentPageNum">1</strong> / 5</span>
-          <span class="hidden sm:inline text-gold">&bull;</span>
-          <span id="currentPageTitle" class="hidden sm:inline font-serif italic text-charcoal/80">Muka Hadapan</span>
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-rose-deep">
+          <span>Halaman <strong id="currentPageNum">1</strong> / 6</span>
+          <span class="hidden sm:inline text-blush-border">&bull;</span>
+          <span id="currentPageTitle" class="hidden sm:inline font-serif italic text-ink/75">Muka Hadapan</span>
         </div>
 
-        <button id="btnNextPage" type="button" onclick="changePage(1)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gold/60 bg-ivory hover:bg-gold/15 text-xs sm:text-sm font-medium text-sage disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+        <button id="btnNextPage" type="button" onclick="changePage(1)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blush-border bg-white hover:bg-blush text-xs sm:text-sm font-medium text-rose-deep disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
           Seterusnya <span>&rarr;</span>
         </button>
       </div>
@@ -285,100 +348,62 @@
   <main class="px-2 sm:px-6 pt-6 sm:pt-8">
 
     <!-- ================================================================== -->
-    <!-- PAGE 1: COVER PAGE                                                 -->
+    <!-- HALAMAN 1: MUKA HADAPAN (COVER PAGE)                               -->
     <!-- ================================================================== -->
     <section id="page-1" class="book-page active-page rounded-sm" data-page="1" data-title="Muka Hadapan">
       <div class="page-frame">
-        <div class="page-frame-inner justify-between text-center">
+        <div class="page-frame-inner justify-between text-center bg-gradient-to-b from-blush/35 via-white to-blush/35">
 
-          <!-- Decorative Botanical Corner Ornaments (Inline SVG) -->
-          <svg class="absolute top-2 left-2 w-14 h-14 text-gold/75 pointer-events-none" viewBox="0 0 80 80" fill="none">
-            <path d="M4 4 H36 M4 4 V36" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M12 12 C20 12, 26 18, 28 28 C18 26, 12 20, 12 12 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
-            <path d="M10 30 C16 24, 24 16, 30 10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-            <circle cx="34" cy="10" r="2" fill="currentColor"/>
-            <circle cx="10" cy="34" r="2" fill="currentColor"/>
-          </svg>
-          <svg class="absolute top-2 right-2 w-14 h-14 text-gold/75 pointer-events-none transform scale-x-[-1]" viewBox="0 0 80 80" fill="none">
-            <path d="M4 4 H36 M4 4 V36" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M12 12 C20 12, 26 18, 28 28 C18 26, 12 20, 12 12 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
-            <path d="M10 30 C16 24, 24 16, 30 10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-            <circle cx="34" cy="10" r="2" fill="currentColor"/>
-            <circle cx="10" cy="34" r="2" fill="currentColor"/>
-          </svg>
-          <svg class="absolute bottom-2 left-2 w-14 h-14 text-gold/75 pointer-events-none transform scale-y-[-1]" viewBox="0 0 80 80" fill="none">
-            <path d="M4 4 H36 M4 4 V36" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M12 12 C20 12, 26 18, 28 28 C18 26, 12 20, 12 12 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
-            <path d="M10 30 C16 24, 24 16, 30 10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-            <circle cx="34" cy="10" r="2" fill="currentColor"/>
-            <circle cx="10" cy="34" r="2" fill="currentColor"/>
-          </svg>
-          <svg class="absolute bottom-2 right-2 w-14 h-14 text-gold/75 pointer-events-none transform scale-[-1]" viewBox="0 0 80 80" fill="none">
-            <path d="M4 4 H36 M4 4 V36" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M12 12 C20 12, 26 18, 28 28 C18 26, 12 20, 12 12 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
-            <path d="M10 30 C16 24, 24 16, 30 10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-            <circle cx="34" cy="10" r="2" fill="currentColor"/>
-            <circle cx="10" cy="34" r="2" fill="currentColor"/>
-          </svg>
+          <!-- Subtle Floral Corner Accents -->
+          <svg class="absolute top-1 left-1 w-20 h-20 pointer-events-none" viewBox="0 0 80 80"><use href="#floral-corner"/></svg>
+          <svg class="absolute top-1 right-1 w-20 h-20 pointer-events-none transform scale-x-[-1]" viewBox="0 0 80 80"><use href="#floral-corner"/></svg>
+          <svg class="absolute bottom-1 left-1 w-20 h-20 pointer-events-none transform scale-y-[-1]" viewBox="0 0 80 80"><use href="#floral-corner"/></svg>
+          <svg class="absolute bottom-1 right-1 w-20 h-20 pointer-events-none transform scale-[-1]" viewBox="0 0 80 80"><use href="#floral-corner"/></svg>
 
-          <!-- Top Emblem -->
-          <div class="pt-10 sm:pt-14">
-            <p class="uppercase tracking-[0.35em] text-[11px] text-gold-dark font-semibold mb-4">Bismillahirrahmanirrahim</p>
-            <div class="flex justify-center">
-              <svg class="w-24 h-12 text-gold" viewBox="0 0 120 48" fill="none">
-                <path d="M60 6 C54 16, 46 22, 34 24 C46 26, 54 32, 60 42 C66 32, 74 26, 86 24 C74 22, 66 16, 60 6 Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.1"/>
-                <path d="M10 24 H32 M88 24 H110" stroke="currentColor" stroke-width="1"/>
-                <circle cx="60" cy="24" r="3" fill="currentColor"/>
-              </svg>
-            </div>
+          <!-- Top Greeting -->
+          <div class="pt-12 sm:pt-16">
+            <p class="font-script text-2xl sm:text-3xl text-rose-dusty mb-2">Bismillahirrahmanirrahim</p>
+            <p class="uppercase tracking-[0.3em] text-[10px] text-sage-leaf font-semibold">Buku Perancangan Eksklusif</p>
           </div>
 
-          <!-- Center Title & Subtitle -->
-          <div class="my-auto py-8 px-2 sm:px-8">
-            <h1 class="font-serif text-4xl sm:text-6xl font-bold text-sage leading-tight tracking-tight mb-4">
+          <!-- Center Title Block -->
+          <div class="my-auto py-8 px-2 sm:px-10">
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold text-rose-deep leading-tight tracking-tight mb-4">
               Senarai Majlis<br />Pertunangan
             </h1>
-            <p class="font-display italic text-lg sm:text-2xl text-charcoal/80 tracking-wide mb-8">
-              Buku Panduan &amp; Perancangan Lengkap Majlis
+            <p class="font-display italic text-lg sm:text-2xl text-ink/80 tracking-wide mb-6">
+              Panduan, Semakan &amp; Perancang Lengkap Hari Bahagia
             </p>
 
-            <!-- Decorative Gold Floral Divider -->
-            <div class="flex items-center justify-center gap-3 my-8">
-              <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
-              <svg class="w-8 h-8 text-gold" viewBox="0 0 32 32" fill="none">
-                <path d="M16 4 L19 13 L28 16 L19 19 L16 28 L13 19 L4 16 L13 13 Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.2"/>
-              </svg>
-              <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+            <!-- Floral Section Divider -->
+            <div class="flex justify-center my-7">
+              <svg class="w-52 h-6" viewBox="0 0 200 24"><use href="#floral-divider"/></svg>
             </div>
 
-            <!-- Editable Couple Details Card -->
-            <div class="max-w-md mx-auto mt-10 bg-parchment/60 border border-gold/40 rounded-lg p-6 sm:p-8 shadow-sm">
-              <p class="text-[10px] uppercase tracking-[0.25em] text-gold-dark font-semibold mb-4">Maklumat Majlis (Klik untuk ubah)</p>
+            <!-- Printed Bookplate Style Personalization Block -->
+            <div class="max-w-md mx-auto mt-8 bg-white/90 border border-blush-border rounded-xl p-6 sm:p-8 shadow-xs relative">
+              <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-white px-3 text-[10px] uppercase tracking-[0.25em] text-rose-dusty font-semibold whitespace-nowrap">
+                Hak Milik Pasangan
+              </div>
 
-              <div class="space-y-4 text-center">
+              <div class="space-y-5 text-center pt-1">
                 <div>
-                  <label for="coverCouple" class="block text-[11px] uppercase tracking-widest text-sage/70 mb-1">Nama Pasangan</label>
-                  <input id="coverCouple" type="text" class="editable-input text-center font-serif text-2xl sm:text-3xl font-semibold text-sage py-1" value="Ahmad &amp; Aisyah" oninput="saveState()" />
+                  <label for="coverCouple" class="block text-[10px] uppercase tracking-[0.2em] text-sage-leaf font-semibold mb-1">Nama Pasangan</label>
+                  <input id="coverCouple" type="text" class="editable-input text-center font-serif text-2xl sm:text-3xl font-semibold text-rose-deep py-1" value="Ahmad &amp; Aisyah" oninput="saveState()" />
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-gold/25">
-                  <div>
-                    <label for="coverDate" class="block text-[11px] uppercase tracking-widest text-sage/70 mb-1">Tarikh Majlis</label>
-                    <input id="coverDate" type="text" class="editable-input text-center text-sm font-medium text-charcoal py-1" value="15 Ogos 2026" oninput="saveState()" />
-                  </div>
-                  <div>
-                    <label for="coverLocation" class="block text-[11px] uppercase tracking-widest text-sage/70 mb-1">Lokasi</label>
-                    <input id="coverLocation" type="text" class="editable-input text-center text-sm font-medium text-charcoal py-1" value="Kuala Lumpur" oninput="saveState()" />
-                  </div>
+                <div class="pt-3 border-t border-blush-border/70">
+                  <label for="coverDate" class="block text-[10px] uppercase tracking-[0.2em] text-sage-leaf font-semibold mb-1">Tarikh Majlis</label>
+                  <input id="coverDate" type="text" class="editable-input text-center text-sm sm:text-base font-medium text-ink py-1" value="15 Ogos 2026" oninput="saveState()" />
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Elegant Footer Note -->
+          <!-- Cover Footer -->
           <div class="pb-4 pt-6">
-            <div class="w-12 h-[1px] bg-gold/60 mx-auto mb-3"></div>
-            <p class="uppercase tracking-[0.3em] text-xs font-semibold text-sage/80">Edisi Perancangan Eksklusif</p>
+            <div class="w-12 h-[1px] bg-blush-border mx-auto mb-3"></div>
+            <p class="uppercase tracking-[0.28em] text-[10px] font-semibold text-rose-dusty">Edisi Digital &amp; Cetakan A4</p>
           </div>
 
         </div>
@@ -386,80 +411,92 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- PAGE 2: ISI KANDUNGAN                                              -->
+    <!-- HALAMAN 2: ISI KANDUNGAN (TABLE OF CONTENTS)                       -->
     <!-- ================================================================== -->
     <section id="page-2" class="book-page rounded-sm" data-page="2" data-title="Isi Kandungan">
       <div class="page-frame">
         <div class="page-frame-inner justify-between">
 
+          <!-- Subtle Top-Right Corner Floral -->
+          <svg class="absolute top-1 right-1 w-16 h-16 opacity-80 pointer-events-none transform scale-x-[-1]" viewBox="0 0 80 80"><use href="#floral-corner"/></svg>
+
           <div>
             <!-- Page Header -->
-            <div class="text-center mb-10 pt-2">
-              <p class="uppercase tracking-[0.3em] text-[11px] text-gold-dark font-semibold mb-2">Panduan Buku</p>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage">Isi Kandungan</h2>
-              <div class="flex items-center justify-center gap-2 mt-3">
-                <span class="h-[1px] w-14 bg-gold/70"></span>
-                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-                <span class="h-[1px] w-14 bg-gold/70"></span>
+            <div class="text-center mb-10 pt-4">
+              <p class="font-script text-2xl text-rose-dusty mb-1">Panduan Buku</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rose-deep">Isi Kandungan</h2>
+              <div class="flex justify-center mt-3">
+                <svg class="w-44 h-6" viewBox="0 0 200 24"><use href="#floral-divider"/></svg>
               </div>
             </div>
 
-            <!-- Table of Contents List -->
-            <nav aria-label="Isi Kandungan" class="max-w-xl mx-auto space-y-7 mt-12">
-              <!-- TOC Item 1 -->
+            <!-- Clickable Editorial Table of Contents -->
+            <nav aria-label="Isi Kandungan" class="max-w-xl mx-auto space-y-6 mt-10">
+              <!-- 01 -->
               <button type="button" onclick="goToPage(3)" class="w-full text-left group cursor-pointer block focus:outline-none">
                 <div class="flex items-baseline">
-                  <span class="font-serif text-xl sm:text-2xl font-bold text-gold-dark mr-3">01.</span>
-                  <span class="font-serif text-lg sm:text-xl font-semibold text-sage group-hover:text-gold-dark transition">Checklist</span>
+                  <span class="font-serif text-xl sm:text-2xl font-bold text-rose-dusty mr-3">01.</span>
+                  <span class="font-serif text-lg sm:text-xl font-semibold text-ink group-hover:text-rose-deep transition">Checklist Persiapan Majlis</span>
                   <span class="toc-dots"></span>
-                  <span class="text-sm font-semibold text-sage whitespace-nowrap">Muka Surat 3</span>
+                  <span class="text-xs sm:text-sm font-semibold text-rose-deep whitespace-nowrap">Halaman 3</span>
                 </div>
-                <p class="text-xs sm:text-sm text-charcoal/70 pl-10 mt-1">Senarai Semak Persediaan Majlis Pertunangan mengikut garis masa</p>
+                <p class="text-xs sm:text-sm text-ink/65 pl-10 mt-1">Senarai semak berfasa dari 6 bulan sebelum hingga hari majlis berserta penjejak kemajuan.</p>
               </button>
 
-              <!-- TOC Item 2 -->
+              <!-- 02 -->
               <button type="button" onclick="goToPage(4)" class="w-full text-left group cursor-pointer block focus:outline-none">
                 <div class="flex items-baseline">
-                  <span class="font-serif text-xl sm:text-2xl font-bold text-gold-dark mr-3">02.</span>
-                  <span class="font-serif text-lg sm:text-xl font-semibold text-sage group-hover:text-gold-dark transition">Contoh Barang Hantaran</span>
+                  <span class="font-serif text-xl sm:text-2xl font-bold text-rose-dusty mr-3">02.</span>
+                  <span class="font-serif text-lg sm:text-xl font-semibold text-ink group-hover:text-rose-deep transition">Contoh Barang Hantaran</span>
                   <span class="toc-dots"></span>
-                  <span class="text-sm font-semibold text-sage whitespace-nowrap">Muka Surat 4</span>
+                  <span class="text-xs sm:text-sm font-semibold text-rose-deep whitespace-nowrap">Halaman 4</span>
                 </div>
-                <p class="text-xs sm:text-sm text-charcoal/70 pl-10 mt-1">Idea Dulang Pihak Lelaki &amp; Pihak Perempuan (Konsep 5 Berbalas 7)</p>
+                <p class="text-xs sm:text-sm text-ink/65 pl-10 mt-1">Padanan dulang pihak lelaki &amp; perempuan (5 berbalas 7) dengan semakan dibeli &amp; digubah.</p>
               </button>
 
-              <!-- TOC Item 3 -->
+              <!-- 03 -->
               <button type="button" onclick="goToPage(5)" class="w-full text-left group cursor-pointer block focus:outline-none">
                 <div class="flex items-baseline">
-                  <span class="font-serif text-xl sm:text-2xl font-bold text-gold-dark mr-3">03.</span>
-                  <span class="font-serif text-lg sm:text-xl font-semibold text-sage group-hover:text-gold-dark transition">Contoh Bajet</span>
+                  <span class="font-serif text-xl sm:text-2xl font-bold text-rose-dusty mr-3">03.</span>
+                  <span class="font-serif text-lg sm:text-xl font-semibold text-ink group-hover:text-rose-deep transition">Contoh Bajet Pertunangan</span>
                   <span class="toc-dots"></span>
-                  <span class="text-sm font-semibold text-sage whitespace-nowrap">Muka Surat 5</span>
+                  <span class="text-xs sm:text-sm font-semibold text-rose-deep whitespace-nowrap">Halaman 5</span>
                 </div>
-                <p class="text-xs sm:text-sm text-charcoal/70 pl-10 mt-1">Anggaran Perbelanjaan Majlis &amp; Pengiraan Baki Automatik (RM)</p>
+                <p class="text-xs sm:text-sm text-ink/65 pl-10 mt-1">Jadual anggaran &amp; perbelanjaan sebenar dalam Ringgit Malaysia (RM) dengan pengiraan baki automatik.</p>
+              </button>
+
+              <!-- 04 -->
+              <button type="button" onclick="goToPage(6)" class="w-full text-left group cursor-pointer block focus:outline-none">
+                <div class="flex items-baseline">
+                  <span class="font-serif text-xl sm:text-2xl font-bold text-rose-dusty mr-3">04.</span>
+                  <span class="font-serif text-lg sm:text-xl font-semibold text-ink group-hover:text-rose-deep transition">Kata-Kata Semangat Kepada Bakal Tunang</span>
+                  <span class="toc-dots"></span>
+                  <span class="text-xs sm:text-sm font-semibold text-rose-deep whitespace-nowrap">Halaman 6</span>
+                </div>
+                <p class="text-xs sm:text-sm text-ink/65 pl-10 mt-1">Titipan inspirasi, pesanan lembut &amp; ruang doa khas sebagai kenangan manis fasa bertunang.</p>
               </button>
             </nav>
 
-            <!-- Tips / Usage Box -->
-            <div class="max-w-xl mx-auto mt-16 bg-sage-pale/70 border border-sage/20 rounded-lg p-6">
-              <div class="flex items-center gap-2 mb-3">
-                <svg class="w-5 h-5 text-gold-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
-                <h3 class="font-serif text-base font-bold text-sage">Nota Ringkas &amp; Tips Penggunaan</h3>
+            <!-- Welcoming Publisher Note / Cara Penggunaan -->
+            <div class="max-w-xl mx-auto mt-14 bg-blush/60 border border-blush-border rounded-xl p-6">
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="w-2 h-2 rounded-full bg-rose-dusty"></span>
+                <h3 class="font-serif text-base font-bold text-rose-deep">Nota Penerbit &amp; Cara Penggunaan</h3>
               </div>
-              <ul class="text-xs sm:text-sm text-charcoal/85 space-y-2 leading-relaxed list-disc pl-5">
-                <li><strong>Ubah Suai Terus:</strong> Klik pada mana-mana teks nama, tarikh, senarai semak, hantaran, atau angka bajet untuk mengemaskini maklumat majlis anda.</li>
-                <li><strong>Auto-Simpan:</strong> Semua perubahan disimpan secara automatik di pelayar anda supaya tidak hilang apabila halaman dimuat semula.</li>
-                <li><strong>Simpan Sebagai PDF:</strong> Klik butang <em>"Cetak / Simpan PDF"</em> di bahagian atas untuk memuat turun buku perancangan ini dalam format A4 yang kemas dan sedia dicetak.</li>
+              <p class="text-xs sm:text-sm text-ink/80 leading-relaxed mb-3">
+                Tahniah atas langkah pertama menuju gerbang perkahwinan! Buku perancangan ini direka khusus untuk membantu anda dan pasangan menyusun persiapan majlis pertunangan dengan lebih tenang, teratur, dan bermakna.
+              </p>
+              <ul class="text-xs sm:text-sm text-ink/80 space-y-1.5 list-disc pl-5">
+                <li><strong>Interaktif &amp; Auto-Simpan:</strong> Klik mana-mana teks, kotak semak, atau angka bajet untuk mengemaskini maklumat anda. Semua perubahan disimpan secara automatik.</li>
+                <li><strong>Sedia Untuk Cetakan A4:</strong> Klik butang <em>"Cetak / Simpan PDF"</em> di bahagian atas untuk memuat turun e-buku ini dalam format PDF yang kemas.</li>
               </ul>
             </div>
           </div>
 
-          <!-- Page Footer -->
-          <footer class="pt-6 mt-6 border-t border-gold/30 flex items-center justify-between text-[11px] text-charcoal/60">
-            <span class="font-serif italic">Senarai Majlis Pertunangan</span>
-            <span class="font-semibold text-sage">Muka Surat 2</span>
+          <!-- Clean Page Footer -->
+          <footer class="pt-4 mt-6 border-t border-blush-border/80 flex items-center justify-between text-[11px] text-ink/60">
+            <span class="font-serif italic">Senarai Majlis Pertunangan — 02</span>
+            <span class="text-rose-dusty font-medium">Isi Kandungan</span>
           </footer>
 
         </div>
@@ -467,41 +504,54 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- PAGE 3: 01. CHECKLIST                                              -->
+    <!-- HALAMAN 3: 01. CHECKLIST PERSIAPAN MAJLIS                          -->
     <!-- ================================================================== -->
     <section id="page-3" class="book-page rounded-sm" data-page="3" data-title="01. Checklist">
       <div class="page-frame">
         <div class="page-frame-inner justify-between">
 
           <div>
-            <!-- Page Header -->
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-gold/40 pb-4 mb-5 gap-3">
+            <!-- Page Header + Real-Time Progress Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-blush-border pb-3.5 mb-4 gap-3">
               <div>
-                <p class="uppercase tracking-[0.25em] text-[10px] text-gold-dark font-semibold">Bahagian 01</p>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sage">01. Checklist</h2>
-                <p class="text-xs sm:text-sm text-charcoal/75 mt-0.5">Senarai Semak Persediaan Majlis Pertunangan</p>
+                <p class="uppercase tracking-[0.22em] text-[10px] text-sage-leaf font-semibold">Bahagian 01</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-rose-deep">01. Checklist Persiapan Majlis</h2>
               </div>
 
-              <!-- Progress Indicator -->
-              <div class="w-full sm:w-48">
-                <div class="flex justify-between text-xs font-semibold text-sage mb-1">
-                  <span>Kemajuan</span>
-                  <span id="checklistProgressText">0% (0/0)</span>
+              <!-- Progress Bar -->
+              <div class="w-full sm:w-52 bg-blush/50 border border-blush-border rounded-lg px-3 py-2">
+                <div class="flex justify-between text-[11px] font-semibold text-rose-deep mb-1">
+                  <span id="checklistCountText">0 / 17 Selesai</span>
+                  <span id="checklistPctText">0%</span>
                 </div>
-                <div class="w-full h-2.5 bg-parchment rounded-full overflow-hidden border border-gold/40">
-                  <div id="checklistProgressBar" class="h-full bg-sage transition-all duration-300" style="width: 0%;"></div>
+                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-blush-border">
+                  <div id="checklistProgressBar" class="h-full bg-rose-dusty transition-all duration-300" style="width: 0%;"></div>
                 </div>
               </div>
             </div>
 
-            <!-- Checklist Timeline Sections Container (Rendered via JS) -->
-            <div id="checklistContainer" class="space-y-4"></div>
+            <!-- Add Task Bar (Hidden in Print) -->
+            <div class="no-print mb-4 bg-blush/50 border border-blush-border rounded-lg p-2.5 flex flex-col sm:flex-row gap-2">
+              <select id="newTaskPhase" class="text-xs bg-white border border-blush-border rounded-md px-2.5 py-1.5 text-ink focus:outline-none focus:border-rose-dusty">
+                <option value="0">Fasa 1: Perancangan Awal</option>
+                <option value="1">Fasa 2: Persiapan Utama</option>
+                <option value="2">Fasa 3: Seminggu Sebelum</option>
+                <option value="3">Fasa 4: Hari Majlis</option>
+              </select>
+              <input id="newTaskText" type="text" placeholder="Tulis tugasan baharu..." class="flex-1 text-xs bg-white border border-blush-border rounded-md px-3 py-1.5 text-ink focus:outline-none focus:border-rose-dusty" onkeydown="if(event.key==='Enter') addNewChecklistTask()" />
+              <button type="button" onclick="addNewChecklistTask()" class="px-3.5 py-1.5 rounded-md bg-rose-dusty hover:bg-rose-deep text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+                + Tambah Tugasan
+              </button>
+            </div>
+
+            <!-- Checklist Phases Container -->
+            <div id="checklistContainer" class="space-y-3"></div>
           </div>
 
-          <!-- Page Footer -->
-          <footer class="pt-4 mt-4 border-t border-gold/30 flex items-center justify-between text-[11px] text-charcoal/60">
-            <span class="font-serif italic">Senarai Majlis Pertunangan</span>
-            <span class="font-semibold text-sage">Muka Surat 3</span>
+          <!-- Clean Page Footer -->
+          <footer class="pt-3 mt-4 border-t border-blush-border/80 flex items-center justify-between text-[11px] text-ink/60">
+            <span class="font-serif italic">Senarai Majlis Pertunangan — 03</span>
+            <span class="text-rose-dusty font-medium">01. Checklist</span>
           </footer>
 
         </div>
@@ -509,7 +559,7 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- PAGE 4: 02. CONTOH BARANG HANTARAN                                 -->
+    <!-- HALAMAN 4: 02. CONTOH BARANG HANTARAN                              -->
     <!-- ================================================================== -->
     <section id="page-4" class="book-page rounded-sm" data-page="4" data-title="02. Contoh Barang Hantaran">
       <div class="page-frame">
@@ -517,52 +567,92 @@
 
           <div>
             <!-- Page Header -->
-            <div class="border-b border-gold/40 pb-4 mb-6">
-              <p class="uppercase tracking-[0.25em] text-[10px] text-gold-dark font-semibold">Bahagian 02</p>
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sage">02. Contoh Barang Hantaran</h2>
-              <p class="text-xs sm:text-sm text-charcoal/75 mt-0.5">Cadangan Padanan Dulang (Konsep Bilangan Ganjil: 5 Berbalas 7)</p>
+            <div class="border-b border-blush-border pb-3.5 mb-5">
+              <p class="uppercase tracking-[0.22em] text-[10px] text-sage-leaf font-semibold">Bahagian 02</p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-rose-deep">02. Contoh Barang Hantaran</h2>
+              <p class="text-xs text-ink/70 mt-1">
+                Panduan tradisi pertunangan Malaysia (Contoh: 5 Dulang Berbalas 7 Dulang). <em>*Bilangan dulang boleh diubah suai mengikut persetujuan keluarga.</em>
+              </p>
             </div>
 
-            <!-- Two Balanced Columns -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <!-- Column 1: Lelaki kepada Perempuan (5 Dulang) -->
-              <div class="bg-parchment/50 border border-gold/40 rounded-lg p-4 sm:p-5">
-                <div class="flex items-center justify-between border-b border-gold/30 pb-2.5 mb-3">
+            <!-- Side-by-Side Two Column Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Pihak Lelaki -->
+              <div class="border border-blush-border rounded-xl overflow-hidden bg-white flex flex-col">
+                <div class="bg-blush px-4 py-2.5 border-b border-blush-border flex items-center justify-between">
                   <div>
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-sage">Pihak Lelaki &rarr; Perempuan</h3>
-                    <p class="text-[11px] text-gold-dark font-semibold uppercase tracking-wider">5 Dulang Hantaran</p>
+                    <h3 class="font-serif text-base font-bold text-rose-deep">Dari Pihak Lelaki</h3>
+                    <p class="text-[10px] uppercase tracking-wider text-rose-dusty font-semibold">Contoh: 5 Dulang</p>
                   </div>
-                  <span class="w-7 h-7 rounded-full bg-sage text-ivory flex items-center justify-center font-serif font-bold text-sm">5</span>
+                  <span id="countLelakiBadge" class="w-7 h-7 rounded-full bg-rose-dusty text-white flex items-center justify-center font-serif font-bold text-xs">5</span>
                 </div>
-                <div id="hantaranLelakiList" class="space-y-2.5"></div>
+
+                <div class="p-3 flex-1">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="border-b border-blush-border text-[10px] uppercase tracking-wider text-ink/60">
+                        <th class="pb-1.5 font-semibold">Barang Hantaran</th>
+                        <th class="pb-1.5 font-semibold text-center w-12">Dibeli</th>
+                        <th class="pb-1.5 font-semibold text-center w-14">Digubah</th>
+                        <th class="no-print pb-1.5 w-5"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="hantaranLelakiBody" class="divide-y divide-blush-border/50"></tbody>
+                  </table>
+                </div>
+
+                <!-- Add Lelaki Item (Hidden in Print) -->
+                <div class="no-print p-2.5 bg-blush/35 border-t border-blush-border flex gap-1.5">
+                  <input id="newHantaranLelaki" type="text" placeholder="Tambah dulang lelaki..." class="flex-1 text-xs bg-white border border-blush-border rounded-md px-2.5 py-1.5 focus:outline-none focus:border-rose-dusty" onkeydown="if(event.key==='Enter') addHantaranItem('lelaki')" />
+                  <button type="button" onclick="addHantaranItem('lelaki')" class="px-2.5 py-1.5 rounded-md bg-rose-dusty hover:bg-rose-deep text-white text-xs font-semibold cursor-pointer">+</button>
+                </div>
               </div>
 
-              <!-- Column 2: Perempuan kepada Lelaki (7 Dulang) -->
-              <div class="bg-parchment/50 border border-gold/40 rounded-lg p-4 sm:p-5">
-                <div class="flex items-center justify-between border-b border-gold/30 pb-2.5 mb-3">
+              <!-- Pihak Perempuan -->
+              <div class="border border-blush-border rounded-xl overflow-hidden bg-white flex flex-col">
+                <div class="bg-blush px-4 py-2.5 border-b border-blush-border flex items-center justify-between">
                   <div>
-                    <h3 class="font-serif text-base sm:text-lg font-bold text-sage">Pihak Perempuan &rarr; Lelaki</h3>
-                    <p class="text-[11px] text-gold-dark font-semibold uppercase tracking-wider">7 Dulang Hantaran</p>
+                    <h3 class="font-serif text-base font-bold text-rose-deep">Dari Pihak Perempuan</h3>
+                    <p class="text-[10px] uppercase tracking-wider text-rose-dusty font-semibold">Contoh: 7 Dulang</p>
                   </div>
-                  <span class="w-7 h-7 rounded-full bg-gold-dark text-ivory flex items-center justify-center font-serif font-bold text-sm">7</span>
+                  <span id="countPerempuanBadge" class="w-7 h-7 rounded-full bg-rose-deep text-white flex items-center justify-center font-serif font-bold text-xs">7</span>
                 </div>
-                <div id="hantaranPerempuanList" class="space-y-2.5"></div>
+
+                <div class="p-3 flex-1">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="border-b border-blush-border text-[10px] uppercase tracking-wider text-ink/60">
+                        <th class="pb-1.5 font-semibold">Barang Hantaran</th>
+                        <th class="pb-1.5 font-semibold text-center w-12">Dibeli</th>
+                        <th class="pb-1.5 font-semibold text-center w-14">Digubah</th>
+                        <th class="no-print pb-1.5 w-5"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="hantaranPerempuanBody" class="divide-y divide-blush-border/50"></tbody>
+                  </table>
+                </div>
+
+                <!-- Add Perempuan Item (Hidden in Print) -->
+                <div class="no-print p-2.5 bg-blush/35 border-t border-blush-border flex gap-1.5">
+                  <input id="newHantaranPerempuan" type="text" placeholder="Tambah dulang perempuan..." class="flex-1 text-xs bg-white border border-blush-border rounded-md px-2.5 py-1.5 focus:outline-none focus:border-rose-dusty" onkeydown="if(event.key==='Enter') addHantaranItem('perempuan')" />
+                  <button type="button" onclick="addHantaranItem('perempuan')" class="px-2.5 py-1.5 rounded-md bg-rose-deep hover:bg-rose-dark text-white text-xs font-semibold cursor-pointer">+</button>
+                </div>
               </div>
             </div>
 
-            <!-- Editable Extra Notes -->
-            <div class="mt-7 bg-ivory border border-gold/40 rounded-lg p-4">
-              <label for="hantaranNotes" class="block font-serif text-sm font-bold text-sage mb-2">
-                Nota Tambahan (Tema Warna, Konsep Gubahan &amp; Idea Lain)
+            <!-- Tema & Nota Hantaran -->
+            <div class="mt-6 bg-blush/40 border border-blush-border rounded-xl p-4">
+              <label for="hantaranNotes" class="block font-serif text-sm font-bold text-rose-deep mb-1.5">
+                Nota Tema Warna &amp; Konsep Gubahan
               </label>
-              <textarea id="hantaranNotes" rows="4" class="w-full bg-transparent text-xs sm:text-sm text-charcoal leading-relaxed focus:outline-none resize-none placeholder-charcoal/40" placeholder="Contoh: Tema warna Champagne Gold &amp; Sage Green. Dulang menggunakan dulang kayu/acrylic dengan bunga segar..." oninput="saveState()"></textarea>
+              <textarea id="hantaranNotes" rows="3" class="w-full bg-transparent text-xs sm:text-sm text-ink leading-relaxed focus:outline-none resize-none placeholder-ink/40" placeholder="Contoh: Tema Soft Pink &amp; Cream, dulang kayu/acrylic dengan sentuhan bunga segar..." oninput="saveState()"></textarea>
             </div>
           </div>
 
-          <!-- Page Footer -->
-          <footer class="pt-4 mt-4 border-t border-gold/30 flex items-center justify-between text-[11px] text-charcoal/60">
-            <span class="font-serif italic">Senarai Majlis Pertunangan</span>
-            <span class="font-semibold text-sage">Muka Surat 4</span>
+          <!-- Clean Page Footer -->
+          <footer class="pt-3 mt-4 border-t border-blush-border/80 flex items-center justify-between text-[11px] text-ink/60">
+            <span class="font-serif italic">Senarai Majlis Pertunangan — 04</span>
+            <span class="text-rose-dusty font-medium">02. Contoh Barang Hantaran</span>
           </footer>
 
         </div>
@@ -570,7 +660,7 @@
     </section>
 
     <!-- ================================================================== -->
-    <!-- PAGE 5: 03. CONTOH BAJET                                           -->
+    <!-- HALAMAN 5: 03. CONTOH BAJET PERTUNANGAN                            -->
     <!-- ================================================================== -->
     <section id="page-5" class="book-page rounded-sm" data-page="5" data-title="03. Contoh Bajet">
       <div class="page-frame">
@@ -578,65 +668,159 @@
 
           <div>
             <!-- Page Header -->
-            <div class="border-b border-gold/40 pb-4 mb-5">
-              <p class="uppercase tracking-[0.25em] text-[10px] text-gold-dark font-semibold">Bahagian 03</p>
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sage">03. Contoh Bajet</h2>
-              <p class="text-xs sm:text-sm text-charcoal/75 mt-0.5">Anggaran Perbelanjaan Majlis Pertunangan (Ringgit Malaysia — RM)</p>
+            <div class="border-b border-blush-border pb-3.5 mb-5">
+              <p class="uppercase tracking-[0.22em] text-[10px] text-sage-leaf font-semibold">Bahagian 03</p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-rose-deep">03. Contoh Bajet Pertunangan</h2>
+              <p class="text-xs text-ink/70 mt-0.5">Rekod Anggaran &amp; Perbelanjaan Sebenar dalam Ringgit Malaysia (RM)</p>
             </div>
 
-            <!-- Summary Cards -->
+            <!-- Summary Metric Cards -->
             <div class="grid grid-cols-3 gap-3 mb-5">
-              <div class="bg-parchment/70 border border-gold/40 rounded-lg p-3 text-center">
-                <p class="text-[10px] uppercase tracking-wider text-charcoal/70 font-semibold">Jumlah Anggaran</p>
-                <p id="summaryAnggaran" class="font-serif text-base sm:text-xl font-bold text-sage mt-0.5">RM 0.00</p>
+              <div class="bg-blush/50 border border-blush-border rounded-xl p-3 text-center">
+                <p class="text-[10px] uppercase tracking-wider text-ink/65 font-semibold">Jumlah Anggaran</p>
+                <p id="summaryAnggaran" class="font-serif text-base sm:text-xl font-bold text-rose-deep mt-0.5">RM 0.00</p>
               </div>
-              <div class="bg-parchment/70 border border-gold/40 rounded-lg p-3 text-center">
-                <p class="text-[10px] uppercase tracking-wider text-charcoal/70 font-semibold">Jumlah Sebenar</p>
-                <p id="summarySebenar" class="font-serif text-base sm:text-xl font-bold text-charcoal mt-0.5">RM 0.00</p>
+              <div class="bg-blush/50 border border-blush-border rounded-xl p-3 text-center">
+                <p class="text-[10px] uppercase tracking-wider text-ink/65 font-semibold">Jumlah Sebenar</p>
+                <p id="summarySebenar" class="font-serif text-base sm:text-xl font-bold text-ink mt-0.5">RM 0.00</p>
               </div>
-              <div class="bg-sage-pale border border-sage/30 rounded-lg p-3 text-center">
-                <p class="text-[10px] uppercase tracking-wider text-sage font-semibold">Baki / Beza</p>
-                <p id="summaryBeza" class="font-serif text-base sm:text-xl font-bold text-sage mt-0.5">RM 0.00</p>
+              <div class="bg-sage-soft/70 border border-sage-leaf/40 rounded-xl p-3 text-center">
+                <p class="text-[10px] uppercase tracking-wider text-ink/75 font-semibold">Baki / Lebihan</p>
+                <p id="summaryBaki" class="font-serif text-base sm:text-xl font-bold text-rose-deep mt-0.5">RM 0.00</p>
               </div>
             </div>
 
-            <!-- Interactive Budget Table -->
-            <div class="overflow-x-auto border border-gold/40 rounded-lg">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <!-- Professional Budget Table -->
+            <div class="overflow-x-auto border border-blush-border rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr class="bg-sage text-ivory">
+                  <tr class="bg-rose-dusty text-white">
                     <th class="py-2.5 px-3 font-semibold">Perkara</th>
-                    <th class="py-2.5 px-2.5 font-semibold text-right w-28">Anggaran (RM)</th>
-                    <th class="py-2.5 px-2.5 font-semibold text-right w-28">Sebenar (RM)</th>
-                    <th class="py-2.5 px-2.5 font-semibold text-right w-24">Beza (RM)</th>
-                    <th class="no-print py-2.5 px-2 w-8"></th>
+                    <th class="py-2.5 px-2 font-semibold text-right w-24">Anggaran (RM)</th>
+                    <th class="py-2.5 px-2 font-semibold text-right w-24">Sebenar (RM)</th>
+                    <th class="py-2.5 px-2 font-semibold text-right w-24">Baki (RM)</th>
+                    <th class="py-2.5 px-2.5 font-semibold w-32">Catatan</th>
+                    <th class="no-print py-2.5 px-1.5 w-6"></th>
                   </tr>
                 </thead>
-                <tbody id="budgetTableBody" class="divide-y divide-gold/25 bg-ivory"></tbody>
+                <tbody id="budgetTableBody" class="divide-y divide-blush-border/60 bg-white"></tbody>
                 <tfoot>
-                  <tr class="bg-parchment font-bold text-sage border-t-2 border-gold/60">
-                    <td class="py-3 px-3">JUMLAH KESELURUHAN</td>
-                    <td id="totalAnggaranCell" class="py-3 px-2.5 text-right">RM 0.00</td>
-                    <td id="totalSebenarCell" class="py-3 px-2.5 text-right">RM 0.00</td>
-                    <td id="totalBezaCell" class="py-3 px-2.5 text-right">RM 0.00</td>
+                  <tr class="bg-blush font-bold text-rose-deep border-t-2 border-blush-border">
+                    <td class="py-2.5 px-3">JUMLAH KESELURUHAN</td>
+                    <td id="totalAnggaranCell" class="py-2.5 px-2 text-right">RM 0.00</td>
+                    <td id="totalSebenarCell" class="py-2.5 px-2 text-right">RM 0.00</td>
+                    <td id="totalBakiCell" class="py-2.5 px-2 text-right">RM 0.00</td>
+                    <td class="py-2.5 px-2.5 text-[10px] font-normal text-ink/60">Auto-kira</td>
                     <td class="no-print"></td>
                   </tr>
                 </tfoot>
               </table>
             </div>
 
-            <!-- Add Budget Row Button -->
+            <!-- Add Budget Row Button (Hidden in Print) -->
             <div class="no-print mt-4 flex justify-end">
-              <button type="button" onclick="addBudgetRow()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sage text-ivory hover:bg-sage-light text-xs font-semibold shadow-sm transition cursor-pointer">
-                <span>+ Tambah Item Bajet</span>
+              <button type="button" onclick="addBudgetRow()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-dusty hover:bg-rose-deep text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                <span>+ Tambah Perkara</span>
               </button>
             </div>
           </div>
 
-          <!-- Page Footer -->
-          <footer class="pt-4 mt-4 border-t border-gold/30 flex items-center justify-between text-[11px] text-charcoal/60">
-            <span class="font-serif italic">Senarai Majlis Pertunangan</span>
-            <span class="font-semibold text-sage">Muka Surat 5</span>
+          <!-- Clean Page Footer -->
+          <footer class="pt-3 mt-4 border-t border-blush-border/80 flex items-center justify-between text-[11px] text-ink/60">
+            <span class="font-serif italic">Senarai Majlis Pertunangan — 05</span>
+            <span class="text-rose-dusty font-medium">03. Contoh Bajet</span>
+          </footer>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- HALAMAN 6: 04. KATA-KATA SEMANGAT KEPADA BAKAL TUNANG              -->
+    <!-- ================================================================== -->
+    <section id="page-6" class="book-page rounded-sm" data-page="6" data-title="04. Kata-Kata Semangat">
+      <div class="page-frame">
+        <div class="page-frame-inner justify-between bg-gradient-to-b from-blush/30 via-white to-blush/30">
+
+          <!-- Subtle Corner Florals -->
+          <svg class="absolute top-1 left-1 w-16 h-16 opacity-85 pointer-events-none" viewBox="0 0 80 80"><use href="#floral-corner"/></svg>
+          <svg class="absolute top-1 right-1 w-16 h-16 opacity-85 pointer-events-none transform scale-x-[-1]" viewBox="0 0 80 80"><use href="#floral-corner"/></svg>
+
+          <div>
+            <!-- Header -->
+            <div class="text-center pt-4 mb-6">
+              <p class="font-script text-2xl sm:text-3xl text-rose-dusty mb-1">Titipan Buat Jiwa</p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-rose-deep leading-snug">
+                Kata-Kata Semangat Kepada<br />Bakal Tunang
+              </h2>
+              <div class="flex justify-center mt-3">
+                <svg class="w-44 h-6" viewBox="0 0 200 24"><use href="#floral-divider"/></svg>
+              </div>
+            </div>
+
+            <!-- Pearls of Wisdom Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+              <!-- Card 1 -->
+              <div class="bg-white/90 border border-blush-border rounded-xl p-4 shadow-2xs">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="w-6 h-6 rounded-full bg-blush text-rose-deep font-serif font-bold text-xs flex items-center justify-center">01</span>
+                  <h3 class="font-serif text-sm font-bold text-rose-deep">Tarik Nafas &amp; Nikmati Prosesnya</h3>
+                </div>
+                <p class="text-xs text-ink/80 leading-relaxed">
+                  Persiapan majlis kadangkala terasa meletihkan, namun jangan lupa untuk berhenti sejenak dan menikmati setiap detik indah ini. Semua penat lelah hari ini akan menjadi kenangan manis yang anda kenang bersama suatu hari nanti.
+                </p>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="bg-white/90 border border-blush-border rounded-xl p-4 shadow-2xs">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="w-6 h-6 rounded-full bg-blush text-rose-deep font-serif font-bold text-xs flex items-center justify-center">02</span>
+                  <h3 class="font-serif text-sm font-bold text-rose-deep">Ruang Saling Mengenali</h3>
+                </div>
+                <p class="text-xs text-ink/80 leading-relaxed">
+                  Fasa pertunangan adalah tempoh terbaik untuk belajar bertolak ansur, memahami isi hati, dan menyatukan dua keluarga. Komunikasi yang lembut dan saling menghormati adalah kunci utama ketenangan hubungan.
+                </p>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="bg-white/90 border border-blush-border rounded-xl p-4 shadow-2xs">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="w-6 h-6 rounded-full bg-blush text-rose-deep font-serif font-bold text-xs flex items-center justify-center">03</span>
+                  <h3 class="font-serif text-sm font-bold text-rose-deep">Utamakan Keberkatan, Bukan Kesempurnaan</h3>
+                </div>
+                <p class="text-xs text-ink/80 leading-relaxed">
+                  Tidak perlu mengejar kesempurnaan di mata orang lain sehingga membebankan diri. Majlis yang sederhana tetapi penuh kasih sayang, restu ibu bapa, dan keberkatan jauh lebih indah dan bermakna.
+                </p>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="bg-white/90 border border-blush-border rounded-xl p-4 shadow-2xs">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="w-6 h-6 rounded-full bg-blush text-rose-deep font-serif font-bold text-xs flex items-center justify-center">04</span>
+                  <h3 class="font-serif text-sm font-bold text-rose-deep">Doa Mengiringi Langkah</h3>
+                </div>
+                <p class="text-xs text-ink/80 leading-relaxed">
+                  Semoga segala urusan pertunangan anda dipermudahkan dari awal hingga akhir, dilindungi daripada segala kesulitan, dan dipertemukan dengan hari pernikahan yang penuh barakah serta kebahagiaan berpanjangan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Editable Keepsake Box -->
+            <div class="max-w-2xl mx-auto mt-6 bg-white border border-blush-border rounded-xl p-5 shadow-2xs">
+              <div class="flex items-center justify-between mb-2">
+                <label for="keepsakePrayer" class="font-serif text-sm sm:text-base font-bold text-rose-deep">
+                  Nota &amp; Doa Khas Buat Diri Sendiri / Pasangan
+                </label>
+                <span class="text-[10px] uppercase tracking-wider text-sage-leaf font-semibold">Ruang Kenangan</span>
+              </div>
+              <textarea id="keepsakePrayer" rows="5" class="lined-textarea w-full bg-transparent text-xs sm:text-sm text-ink focus:outline-none resize-none placeholder-ink/35" placeholder="Tuliskan doa, harapan, atau pesanan khas anda di sini... (Boleh dibiarkan kosong untuk ditulis dengan pen selepas dicetak)" oninput="saveState()"></textarea>
+            </div>
+          </div>
+
+          <!-- Clean Page Footer -->
+          <footer class="pt-3 mt-4 border-t border-blush-border/80 flex items-center justify-between text-[11px] text-ink/60">
+            <span class="font-serif italic">Senarai Majlis Pertunangan — 06</span>
+            <span class="text-rose-dusty font-medium">04. Kata-Kata Semangat</span>
           </footer>
 
         </div>
@@ -646,109 +830,112 @@
   </main>
 
   <!-- ==================== CUSTOM RESET CONFIRMATION MODAL ==================== -->
-  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-    <div class="bg-ivory border-2 border-gold rounded-xl max-w-sm w-full p-6 shadow-2xl text-center">
-      <h3 class="font-serif text-xl font-bold text-sage mb-2">Tetapkan Semula Data?</h3>
-      <p class="text-xs sm:text-sm text-charcoal/80 mb-6 leading-relaxed">
-        Semua perubahan yang anda lakukan akan dipadam dan dikembalikan kepada templat asal.
+  <div id="resetModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4">
+    <div class="bg-white border-2 border-blush-border rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <div class="w-11 h-11 rounded-full bg-blush text-rose-deep mx-auto mb-3 flex items-center justify-center font-serif font-bold text-lg">!</div>
+      <h3 class="font-serif text-xl font-bold text-rose-deep mb-2">Set Semula Data?</h3>
+      <p class="text-xs sm:text-sm text-ink/75 mb-6 leading-relaxed">
+        Semua perubahan yang anda simpan akan dipadam dan dikembalikan kepada templat asal.
       </p>
       <div class="flex items-center justify-center gap-3">
-        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-lg border border-gold/60 text-charcoal hover:bg-parchment text-xs sm:text-sm font-medium transition cursor-pointer">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-lg border border-blush-border text-ink hover:bg-blush text-xs sm:text-sm font-medium transition cursor-pointer">
           Batal
         </button>
-        <button type="button" onclick="confirmResetData()" class="px-4 py-2 rounded-lg bg-sage text-ivory hover:bg-sage-light text-xs sm:text-sm font-semibold transition cursor-pointer">
-          Ya, Reset Semula
+        <button type="button" onclick="confirmResetData()" class="px-4 py-2 rounded-lg bg-rose-deep text-white hover:bg-rose-dark text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Ya, Set Semula
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
-    const STORAGE_KEY = 'senarai_majlis_pertunangan_v1';
+    const STORAGE_KEY = 'senarai_majlis_pertunangan_pink_v2';
     let currentPage = 1;
-    const totalPages = 5;
+    const totalPages = 6;
+    let saveTimer = null;
 
-    // Default Template Data
     function getDefaultData() {
       return {
         cover: {
           couple: 'Ahmad & Aisyah',
           date: '15 Ogos 2026',
-          location: 'Kuala Lumpur',
         },
         checklist: [
           {
-            title: '3 – 6 Bulan Sebelum',
+            title: 'Fasa 1: Perancangan Awal (3–6 Bulan Sebelum)',
             items: [
-              { text: 'Bincang tarikh majlis & anggaran bajet bersama keluarga', done: false },
-              { text: 'Tetapkan bilangan dulang hantaran (contoh: 5 berbalas 7)', done: false },
-              { text: 'Tempah mini pelamin & jurugambar (photographer)', done: false },
-              { text: 'Pilih tema warna pakaian & dekorasi majlis', done: false },
+              { text: 'Tetapkan tarikh & masa majlis', note: '', done: false },
+              { text: 'Bincang bajet & jumlah hantaran kedua belah pihak', note: '', done: false },
+              { text: 'Pilih lokasi majlis', note: '', done: false },
+              { text: 'Tempah katering / menu jamuan', note: '', done: false },
             ],
           },
           {
-            title: '1 – 2 Bulan Sebelum',
+            title: 'Fasa 2: Persiapan Utama (1–2 Bulan Sebelum)',
             items: [
-              { text: 'Beli cincin pertunangan (cincin merisik & bertunang)', done: false },
-              { text: 'Beli barang hantaran & tempah gubahan dulang', done: false },
-              { text: 'Tempah katering / rancang menu jamuan tetamu', done: false },
-              { text: 'Tempah baju pertunangan & jurusolek (MUA)', done: false },
+              { text: 'Beli cincin pertunangan', note: '', done: false },
+              { text: 'Beli & gubah barang hantaran', note: '', done: false },
+              { text: 'Tempah mini pelamin & dekorasi', note: '', done: false },
+              { text: 'Tempah jurugambar & jurusolek (MUA)', note: '', done: false },
+              { text: 'Sediakan busana pertunangan', note: '', done: false },
             ],
           },
           {
-            title: '1 – 2 Minggu Sebelum',
+            title: 'Fasa 3: Seminggu Sebelum Majlis',
             items: [
-              { text: 'Sahkan kehadiran tetamu & lantik jurucakap / wakil kedua belah pihak', done: false },
-              { text: 'Sediakan doorgift / cenderahati untuk rombongan', done: false },
-              { text: 'Buat bayaran baki kepada semua vendor terlibat', done: false },
-              { text: 'Semak susun atur ruang tamu / khemah & tempat letak kereta', done: false },
+              { text: 'Sahkan kehadiran wakil keluarga & tetamu', note: '', done: false },
+              { text: 'Buat semakan akhir gubahan hantaran', note: '', done: false },
+              { text: 'Kemas & hias ruang majlis', note: '', done: false },
+              { text: 'Sediakan cenderahati (doorgift)', note: '', done: false },
             ],
           },
           {
-            title: 'Hari Majlis',
+            title: 'Fasa 4: Hari Majlis',
             items: [
-              { text: 'Susun dulang hantaran di ruang utama dengan kemas', done: false },
-              { text: 'Sambut ketibaan rombongan pihak lelaki', done: false },
-              { text: 'Sesi perbincangan, sarung cincin, jamuan & bergambar kenangan', done: false },
+              { text: 'Sediakan hidangan & susun atur dulang hantaran', note: '', done: false },
+              { text: 'Sambut rombongan dengan senyuman', note: '', done: false },
+              { text: 'Laksanakan majlis pertunangan & sarung cincin', note: '', done: false },
+              { text: 'Sesi bergambar kenangan', note: '', done: false },
             ],
           },
         ],
         hantaran: {
           lelaki: [
-            'Sirih Junjung & Cincin Pertunangan',
-            'Telekung / Sejadah',
-            'Set Minyak Wangi & Penjagaan Diri',
-            'Beg Tangan / Kasut',
-            'Kek / Coklat / Buah-buahan',
+            { name: 'Sirih Junjung & Cincin Pertunangan', bought: false, arranged: false },
+            { name: 'Telekung & Sejadah', bought: false, arranged: false },
+            { name: 'Minyak Wangi / Set Penjagaan Diri', bought: false, arranged: false },
+            { name: 'Kek / Coklat / Manisan', bought: false, arranged: false },
+            { name: 'Buah-buahan Segar', bought: false, arranged: false },
           ],
           perempuan: [
-            'Tepak Sirih / Sirih Junjung',
-            'Baju Melayu / Kain Sampin',
-            'Jam Tangan',
-            'Sejadah / Al-Quran',
-            'Dompet & Tali Pinggang',
-            'Kek / Kuih Tradisional Melayu',
-            'Buah-buahan / Manisan',
+            { name: 'Tepak Sirih / Sirih Junjung', bought: false, arranged: false },
+            { name: 'Baju Melayu / Kain Sampin', bought: false, arranged: false },
+            { name: 'Jam Tangan / Tali Pinggang', bought: false, arranged: false },
+            { name: 'Minyak Wangi Lelaki', bought: false, arranged: false },
+            { name: 'Sejadah / Al-Quran', bought: false, arranged: false },
+            { name: 'Kek / Kuih Tradisional', bought: false, arranged: false },
+            { name: 'Buah-buahan / Kurma', bought: false, arranged: false },
           ],
-          notes: 'Tema Warna: Champagne Gold & Sage Green. Gubahan dulang menggunakan konsep minimalis dengan bunga segar berwarna putih & krim.',
+          notes: 'Tema warna: Soft Pink, Blush Rose & Ivory. Gubahan minimalis dengan sentuhan bunga segar.',
         },
         budget: [
-          { item: 'Cincin Pertunangan', anggaran: 1500, sebenar: 0 },
-          { item: 'Barang & Gubahan Hantaran', anggaran: 1200, sebenar: 0 },
-          { item: 'Mini Pelamin & Dekorasi', anggaran: 800, sebenar: 0 },
-          { item: 'Katering / Jamuan Tetamu', anggaran: 1500, sebenar: 0 },
-          { item: 'Pakaian & Mekap (MUA)', anggaran: 700, sebenar: 0 },
-          { item: 'Fotografi', anggaran: 600, sebenar: 0 },
-          { item: 'Doorgift & Lain-lain', anggaran: 300, sebenar: 0 },
-          { item: 'Kecemasan (10%)', anggaran: 660, sebenar: 0 },
+          { item: 'Cincin Pertunangan', anggaran: 1500, sebenar: 0, note: 'Cincin tunang / merisik' },
+          { item: 'Barang Hantaran & Gubahan', anggaran: 1200, sebenar: 0, note: 'Dulang & bunga' },
+          { item: 'Katering / Jamuan Tetamu', anggaran: 1500, sebenar: 0, note: 'Anggaran 50–80 pax' },
+          { item: 'Mini Pelamin & Dekorasi', anggaran: 800, sebenar: 0, note: 'Ruang tamu' },
+          { item: 'Busana & Mekap (MUA)', anggaran: 700, sebenar: 0, note: 'Baju & solekan' },
+          { item: 'Fotografi', anggaran: 600, sebenar: 0, note: 'Pakej separuh hari' },
+          { item: 'Doorgift / Cenderahati', anggaran: 300, sebenar: 0, note: 'Untuk rombongan' },
+          { item: 'Kos Luar Jangka / Kecemasan', anggaran: 500, sebenar: 0, note: 'Simpanan tambahan' },
         ],
+        keepsakePrayer: '',
       };
     }
 
     let appData = getDefaultData();
 
-    // Load saved data from localStorage safely
+    // Load from localStorage safely
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -763,221 +950,309 @@
       }
     }
 
-    // Save current state to localStorage
+    // Save to localStorage with subtle indicator feedback
     function saveState() {
       try {
         appData.cover.couple = document.getElementById('coverCouple').value;
         appData.cover.date = document.getElementById('coverDate').value;
-        appData.cover.location = document.getElementById('coverLocation').value;
         appData.hantaran.notes = document.getElementById('hantaranNotes').value;
+        appData.keepsakePrayer = document.getElementById('keepsakePrayer').value;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+
+        const ind = document.getElementById('saveIndicator');
+        if (ind) {
+          ind.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-dusty inline-block"></span> Menyimpan...';
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            ind.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sage-leaf inline-block"></span> Disimpan automatik';
+          }, 700);
+        }
       } catch (err) {
         console.error('Gagal menyimpan data:', err);
       }
     }
 
-    // Format Malaysian Ringgit
     function formatRM(num) {
       const val = Number(num) || 0;
       const prefix = val < 0 ? '-RM ' : 'RM ';
       return prefix + Math.abs(val).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    // ==================== RENDER FUNCTIONS ====================
-    function renderCover() {
-      document.getElementById('coverCouple').value = appData.cover.couple;
-      document.getElementById('coverDate').value = appData.cover.date;
-      document.getElementById('coverLocation').value = appData.cover.location;
+    // ==================== RENDER COVER & KEEPSAKE ====================
+    function renderCoverAndKeepsake() {
+      document.getElementById('coverCouple').value = appData.cover.couple || '';
+      document.getElementById('coverDate').value = appData.cover.date || '';
+      document.getElementById('keepsakePrayer').value = appData.keepsakePrayer || '';
     }
 
+    // ==================== RENDER CHECKLIST ====================
     function renderChecklist() {
       const container = document.getElementById('checklistContainer');
       container.innerHTML = '';
 
-      let totalItems = 0;
-      let doneItems = 0;
+      let total = 0;
+      let done = 0;
 
-      appData.checklist.forEach((section, sIdx) => {
-        const secEl = document.createElement('div');
-        secEl.className = 'bg-parchment/45 border border-gold/35 rounded-lg p-3.5';
+      appData.checklist.forEach((phase, pIdx) => {
+        const box = document.createElement('div');
+        box.className = 'border border-blush-border rounded-xl overflow-hidden bg-white';
 
-        const headerHtml = `
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-serif text-sm sm:text-base font-bold text-sage">${section.title}</h3>
-            <button type="button" onclick="addChecklistItem(${sIdx})" class="no-print text-[11px] font-semibold text-gold-dark hover:text-sage transition cursor-pointer">
-              + Tambah
-            </button>
-          </div>
-        `;
+        const header = document.createElement('div');
+        header.className = 'bg-blush/65 px-3.5 py-2 border-b border-blush-border flex items-center justify-between';
+        header.innerHTML = `<h3 class="font-serif text-xs sm:text-sm font-bold text-rose-deep">${phase.title}</h3>`;
 
-        const listEl = document.createElement('div');
-        listEl.className = 'space-y-1.5';
+        const body = document.createElement('div');
+        body.className = 'divide-y divide-blush-border/45 px-3 py-1';
 
-        section.items.forEach((item, iIdx) => {
-          totalItems++;
-          if (item.done) doneItems++;
+        phase.items.forEach((item, iIdx) => {
+          total++;
+          if (item.done) done++;
 
           const row = document.createElement('div');
-          row.className = 'flex items-center gap-2.5 group';
+          row.className = 'flex items-center gap-2.5 py-1.5 group';
 
-          const checkbox = document.createElement('input');
-          checkbox.type = 'checkbox';
-          checkbox.className = 'custom-checkbox';
-          checkbox.checked = item.done;
-          checkbox.onchange = () => {
-            appData.checklist[sIdx].items[iIdx].done = checkbox.checked;
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'pink-checkbox';
+          cb.checked = item.done;
+          cb.onchange = () => {
+            appData.checklist[pIdx].items[iIdx].done = cb.checked;
             saveState();
             renderChecklist();
           };
 
-          const input = document.createElement('input');
-          input.type = 'text';
-          input.value = item.text;
-          input.className = `editable-input text-xs sm:text-sm py-0.5 ${item.done ? 'line-through text-charcoal/45' : 'text-charcoal'}`;
-          input.oninput = () => {
-            appData.checklist[sIdx].items[iIdx].text = input.value;
+          const textIn = document.createElement('input');
+          textIn.type = 'text';
+          textIn.value = item.text;
+          textIn.className = `editable-input text-xs py-0.5 flex-1 ${item.done ? 'line-through text-ink/40' : 'text-ink font-medium'}`;
+          textIn.oninput = () => {
+            appData.checklist[pIdx].items[iIdx].text = textIn.value;
+            saveState();
+          };
+
+          const noteIn = document.createElement('input');
+          noteIn.type = 'text';
+          noteIn.value = item.note || '';
+          noteIn.placeholder = 'Nota / status...';
+          noteIn.className = 'editable-input text-[11px] text-ink/65 w-28 sm:w-36 text-right placeholder-ink/30';
+          noteIn.oninput = () => {
+            appData.checklist[pIdx].items[iIdx].note = noteIn.value;
             saveState();
           };
 
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
-          delBtn.className = 'no-print opacity-0 group-hover:opacity-100 text-charcoal/40 hover:text-red-600 text-xs px-1 transition cursor-pointer';
+          delBtn.className = 'no-print opacity-30 group-hover:opacity-100 text-rose-deep hover:text-red-600 text-sm px-1 transition cursor-pointer';
           delBtn.innerHTML = '&times;';
-          delBtn.title = 'Padam item';
+          delBtn.title = 'Padam tugasan';
           delBtn.onclick = () => {
-            appData.checklist[sIdx].items.splice(iIdx, 1);
+            appData.checklist[pIdx].items.splice(iIdx, 1);
             saveState();
             renderChecklist();
           };
 
-          row.appendChild(checkbox);
-          row.appendChild(input);
+          row.appendChild(cb);
+          row.appendChild(textIn);
+          row.appendChild(noteIn);
           row.appendChild(delBtn);
-          listEl.appendChild(row);
+          body.appendChild(row);
         });
 
-        secEl.innerHTML = headerHtml;
-        secEl.appendChild(listEl);
-        container.appendChild(secEl);
+        box.appendChild(header);
+        box.appendChild(body);
+        container.appendChild(box);
       });
 
-      // Update Progress Bar
-      const pct = totalItems === 0 ? 0 : Math.round((doneItems / totalItems) * 100);
-      document.getElementById('checklistProgressText').textContent = `${pct}% (${doneItems}/${totalItems})`;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('checklistCountText').textContent = `${done} / ${total} Selesai`;
+      document.getElementById('checklistPctText').textContent = `${pct}%`;
       document.getElementById('checklistProgressBar').style.width = `${pct}%`;
     }
 
-    function addChecklistItem(sectionIdx) {
-      appData.checklist[sectionIdx].items.push({ text: 'Tugasan baharu...', done: false });
+    function addNewChecklistTask() {
+      const phaseIdx = parseInt(document.getElementById('newTaskPhase').value, 10) || 0;
+      const input = document.getElementById('newTaskText');
+      const val = input.value.trim();
+      if (!val) return;
+      appData.checklist[phaseIdx].items.push({ text: val, note: '', done: false });
+      input.value = '';
       saveState();
       renderChecklist();
     }
 
+    // ==================== RENDER HANTARAN ====================
     function renderHantaran() {
-      const lelakiContainer = document.getElementById('hantaranLelakiList');
-      const perempuanContainer = document.getElementById('hantaranPerempuanList');
-      lelakiContainer.innerHTML = '';
-      perempuanContainer.innerHTML = '';
-
-      appData.hantaran.lelaki.forEach((item, idx) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-2.5';
-        row.innerHTML = `<span class="text-xs font-serif font-bold text-gold-dark w-5">${idx + 1}.</span>`;
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.value = item;
-        input.className = 'editable-input text-xs sm:text-sm text-charcoal py-1 border-b border-gold/25';
-        input.oninput = () => {
-          appData.hantaran.lelaki[idx] = input.value;
-          saveState();
-        };
-        row.appendChild(input);
-        lelakiContainer.appendChild(row);
-      });
-
-      appData.hantaran.perempuan.forEach((item, idx) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-2.5';
-        row.innerHTML = `<span class="text-xs font-serif font-bold text-gold-dark w-5">${idx + 1}.</span>`;
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.value = item;
-        input.className = 'editable-input text-xs sm:text-sm text-charcoal py-1 border-b border-gold/25';
-        input.oninput = () => {
-          appData.hantaran.perempuan[idx] = input.value;
-          saveState();
-        };
-        row.appendChild(input);
-        perempuanContainer.appendChild(row);
-      });
-
+      renderHantaranSide('lelaki', 'hantaranLelakiBody', 'countLelakiBadge');
+      renderHantaranSide('perempuan', 'hantaranPerempuanBody', 'countPerempuanBadge');
       document.getElementById('hantaranNotes').value = appData.hantaran.notes || '';
     }
 
+    function renderHantaranSide(side, tbodyId, badgeId) {
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = '';
+      const list = appData.hantaran[side];
+      document.getElementById(badgeId).textContent = list.length;
+
+      list.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'group';
+
+        // Name
+        const tdName = document.createElement('td');
+        tdName.className = 'py-2 pr-2';
+        const nameWrap = document.createElement('div');
+        nameWrap.className = 'flex items-center gap-1.5';
+        nameWrap.innerHTML = `<span class="text-[11px] font-serif font-bold text-rose-dusty w-4">${idx + 1}.</span>`;
+        const nameIn = document.createElement('input');
+        nameIn.type = 'text';
+        nameIn.value = item.name;
+        nameIn.className = 'editable-input text-xs text-ink py-0.5';
+        nameIn.oninput = () => {
+          appData.hantaran[side][idx].name = nameIn.value;
+          saveState();
+        };
+        nameWrap.appendChild(nameIn);
+        tdName.appendChild(nameWrap);
+
+        // Dibeli
+        const tdBought = document.createElement('td');
+        tdBought.className = 'py-2 text-center';
+        const cbBought = document.createElement('input');
+        cbBought.type = 'checkbox';
+        cbBought.className = 'pink-checkbox';
+        cbBought.checked = item.bought;
+        cbBought.onchange = () => {
+          appData.hantaran[side][idx].bought = cbBought.checked;
+          saveState();
+        };
+        tdBought.appendChild(cbBought);
+
+        // Digubah
+        const tdArr = document.createElement('td');
+        tdArr.className = 'py-2 text-center';
+        const cbArr = document.createElement('input');
+        cbArr.type = 'checkbox';
+        cbArr.className = 'pink-checkbox';
+        cbArr.checked = item.arranged;
+        cbArr.onchange = () => {
+          appData.hantaran[side][idx].arranged = cbArr.checked;
+          saveState();
+        };
+        tdArr.appendChild(cbArr);
+
+        // Delete
+        const tdDel = document.createElement('td');
+        tdDel.className = 'no-print py-2 text-center';
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'opacity-30 group-hover:opacity-100 text-rose-deep hover:text-red-600 text-sm cursor-pointer';
+        delBtn.innerHTML = '&times;';
+        delBtn.title = 'Padam dulang';
+        delBtn.onclick = () => {
+          appData.hantaran[side].splice(idx, 1);
+          saveState();
+          renderHantaran();
+        };
+        tdDel.appendChild(delBtn);
+
+        tr.appendChild(tdName);
+        tr.appendChild(tdBought);
+        tr.appendChild(tdArr);
+        tr.appendChild(tdDel);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function addHantaranItem(side) {
+      const inputId = side === 'lelaki' ? 'newHantaranLelaki' : 'newHantaranPerempuan';
+      const input = document.getElementById(inputId);
+      const val = input.value.trim();
+      if (!val) return;
+      appData.hantaran[side].push({ name: val, bought: false, arranged: false });
+      input.value = '';
+      saveState();
+      renderHantaran();
+    }
+
+    // ==================== RENDER BUDGET ====================
     function renderBudget() {
       const tbody = document.getElementById('budgetTableBody');
       tbody.innerHTML = '';
 
       appData.budget.forEach((row, idx) => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-parchment/40 transition';
+        tr.className = 'hover:bg-blush/25 transition group';
 
         // Perkara
         const tdItem = document.createElement('td');
         tdItem.className = 'py-2 px-3';
-        const itemInput = document.createElement('input');
-        itemInput.type = 'text';
-        itemInput.value = row.item;
-        itemInput.className = 'editable-input text-xs sm:text-sm font-medium text-charcoal';
-        itemInput.oninput = () => {
-          appData.budget[idx].item = itemInput.value;
+        const itemIn = document.createElement('input');
+        itemIn.type = 'text';
+        itemIn.value = row.item;
+        itemIn.className = 'editable-input text-xs font-medium text-ink';
+        itemIn.oninput = () => {
+          appData.budget[idx].item = itemIn.value;
           saveState();
         };
-        tdItem.appendChild(itemInput);
+        tdItem.appendChild(itemIn);
 
         // Anggaran
-        const tdAnggaran = document.createElement('td');
-        tdAnggaran.className = 'py-2 px-2.5';
-        const angInput = document.createElement('input');
-        angInput.type = 'number';
-        angInput.min = '0';
-        angInput.step = '10';
-        angInput.value = row.anggaran;
-        angInput.className = 'editable-input text-right text-xs sm:text-sm text-charcoal';
-        angInput.oninput = () => {
-          appData.budget[idx].anggaran = parseFloat(angInput.value) || 0;
+        const tdAng = document.createElement('td');
+        tdAng.className = 'py-2 px-2';
+        const angIn = document.createElement('input');
+        angIn.type = 'number';
+        angIn.min = '0';
+        angIn.step = '10';
+        angIn.value = row.anggaran;
+        angIn.className = 'editable-input text-right text-xs text-ink';
+        angIn.oninput = () => {
+          appData.budget[idx].anggaran = parseFloat(angIn.value) || 0;
           updateBudgetTotals();
           saveState();
         };
-        tdAnggaran.appendChild(angInput);
+        tdAng.appendChild(angIn);
 
         // Sebenar
-        const tdSebenar = document.createElement('td');
-        tdSebenar.className = 'py-2 px-2.5';
-        const sebInput = document.createElement('input');
-        sebInput.type = 'number';
-        sebInput.min = '0';
-        sebInput.step = '10';
-        sebInput.value = row.sebenar;
-        sebInput.className = 'editable-input text-right text-xs sm:text-sm text-charcoal';
-        sebInput.oninput = () => {
-          appData.budget[idx].sebenar = parseFloat(sebInput.value) || 0;
+        const tdSeb = document.createElement('td');
+        tdSeb.className = 'py-2 px-2';
+        const sebIn = document.createElement('input');
+        sebIn.type = 'number';
+        sebIn.min = '0';
+        sebIn.step = '10';
+        sebIn.value = row.sebenar;
+        sebIn.className = 'editable-input text-right text-xs text-ink';
+        sebIn.oninput = () => {
+          appData.budget[idx].sebenar = parseFloat(sebIn.value) || 0;
           updateBudgetTotals();
           saveState();
         };
-        tdSebenar.appendChild(sebInput);
+        tdSeb.appendChild(sebIn);
 
-        // Beza
-        const tdBeza = document.createElement('td');
-        tdBeza.id = `beza-cell-${idx}`;
-        tdBeza.className = 'py-2 px-2.5 text-right font-semibold text-xs sm:text-sm';
+        // Baki
+        const tdBaki = document.createElement('td');
+        tdBaki.id = `baki-cell-${idx}`;
+        tdBaki.className = 'py-2 px-2 text-right font-semibold text-xs';
 
-        // Delete button
+        // Catatan
+        const tdNote = document.createElement('td');
+        tdNote.className = 'py-2 px-2.5';
+        const noteIn = document.createElement('input');
+        noteIn.type = 'text';
+        noteIn.value = row.note || '';
+        noteIn.placeholder = 'Catatan...';
+        noteIn.className = 'editable-input text-[11px] text-ink/70 placeholder-ink/30';
+        noteIn.oninput = () => {
+          appData.budget[idx].note = noteIn.value;
+          saveState();
+        };
+        tdNote.appendChild(noteIn);
+
+        // Delete
         const tdDel = document.createElement('td');
-        tdDel.className = 'no-print py-2 px-1 text-center';
+        tdDel.className = 'no-print py-2 px-1.5 text-center';
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
-        delBtn.className = 'text-charcoal/40 hover:text-red-600 font-bold text-sm cursor-pointer';
+        delBtn.className = 'opacity-30 group-hover:opacity-100 text-rose-deep hover:text-red-600 font-bold text-sm cursor-pointer';
         delBtn.innerHTML = '&times;';
         delBtn.title = 'Padam baris';
         delBtn.onclick = () => {
@@ -988,9 +1263,10 @@
         tdDel.appendChild(delBtn);
 
         tr.appendChild(tdItem);
-        tr.appendChild(tdAnggaran);
-        tr.appendChild(tdSebenar);
-        tr.appendChild(tdBeza);
+        tr.appendChild(tdAng);
+        tr.appendChild(tdSeb);
+        tr.appendChild(tdBaki);
+        tr.appendChild(tdNote);
         tr.appendChild(tdDel);
         tbody.appendChild(tr);
       });
@@ -999,42 +1275,42 @@
     }
 
     function updateBudgetTotals() {
-      let totalAnggaran = 0;
-      let totalSebenar = 0;
+      let totalAng = 0;
+      let totalSeb = 0;
 
       appData.budget.forEach((row, idx) => {
         const ang = Number(row.anggaran) || 0;
         const seb = Number(row.sebenar) || 0;
-        const beza = ang - seb;
-        totalAnggaran += ang;
-        totalSebenar += seb;
+        const baki = ang - seb;
+        totalAng += ang;
+        totalSeb += seb;
 
-        const cell = document.getElementById(`beza-cell-${idx}`);
+        const cell = document.getElementById(`baki-cell-${idx}`);
         if (cell) {
-          cell.textContent = formatRM(beza);
-          cell.className = `py-2 px-2.5 text-right font-semibold text-xs sm:text-sm ${beza < 0 ? 'text-red-600' : 'text-sage'}`;
+          cell.textContent = formatRM(baki);
+          cell.className = `py-2 px-2 text-right font-semibold text-xs ${baki < 0 ? 'text-red-600' : 'text-rose-deep'}`;
         }
       });
 
-      const totalBeza = totalAnggaran - totalSebenar;
+      const totalBaki = totalAng - totalSeb;
 
-      document.getElementById('summaryAnggaran').textContent = formatRM(totalAnggaran);
-      document.getElementById('summarySebenar').textContent = formatRM(totalSebenar);
+      document.getElementById('summaryAnggaran').textContent = formatRM(totalAng);
+      document.getElementById('summarySebenar').textContent = formatRM(totalSeb);
 
-      const sumBezaEl = document.getElementById('summaryBeza');
-      sumBezaEl.textContent = formatRM(totalBeza);
-      sumBezaEl.className = `font-serif text-base sm:text-xl font-bold mt-0.5 ${totalBeza < 0 ? 'text-red-600' : 'text-sage'}`;
+      const sumBaki = document.getElementById('summaryBaki');
+      sumBaki.textContent = formatRM(totalBaki);
+      sumBaki.className = `font-serif text-base sm:text-xl font-bold mt-0.5 ${totalBaki < 0 ? 'text-red-600' : 'text-rose-deep'}`;
 
-      document.getElementById('totalAnggaranCell').textContent = formatRM(totalAnggaran);
-      document.getElementById('totalSebenarCell').textContent = formatRM(totalSebenar);
+      document.getElementById('totalAnggaranCell').textContent = formatRM(totalAng);
+      document.getElementById('totalSebenarCell').textContent = formatRM(totalSeb);
 
-      const totBezaCell = document.getElementById('totalBezaCell');
-      totBezaCell.textContent = formatRM(totalBeza);
-      totBezaCell.className = `py-3 px-2.5 text-right ${totalBeza < 0 ? 'text-red-600' : 'text-sage'}`;
+      const totBaki = document.getElementById('totalBakiCell');
+      totBaki.textContent = formatRM(totalBaki);
+      totBaki.className = `py-2.5 px-2 text-right ${totalBaki < 0 ? 'text-red-600' : 'text-rose-deep'}`;
     }
 
     function addBudgetRow() {
-      appData.budget.push({ item: 'Item Baharu', anggaran: 0, sebenar: 0 });
+      appData.budget.push({ item: 'Perkara Baharu', anggaran: 0, sebenar: 0, note: '' });
       saveState();
       renderBudget();
     }
@@ -1047,14 +1323,14 @@
 
       if (mode === 'book') {
         document.body.classList.add('book-view');
-        btnBook.className = 'px-3 py-1.5 rounded-md transition bg-gold text-charcoal font-semibold shadow-sm';
-        btnAll.className = 'px-3 py-1.5 rounded-md transition text-ivory/90 hover:text-white';
+        btnBook.className = 'px-3 py-1.5 rounded-md transition bg-rose-dusty text-white font-semibold shadow-xs cursor-pointer';
+        btnAll.className = 'px-3 py-1.5 rounded-md transition text-rose-deep hover:text-rose-dark cursor-pointer';
         navBar.classList.remove('hidden');
         updateActivePage();
       } else {
         document.body.classList.remove('book-view');
-        btnAll.className = 'px-3 py-1.5 rounded-md transition bg-gold text-charcoal font-semibold shadow-sm';
-        btnBook.className = 'px-3 py-1.5 rounded-md transition text-ivory/90 hover:text-white';
+        btnAll.className = 'px-3 py-1.5 rounded-md transition bg-rose-dusty text-white font-semibold shadow-xs cursor-pointer';
+        btnBook.className = 'px-3 py-1.5 rounded-md transition text-rose-deep hover:text-rose-dark cursor-pointer';
         navBar.classList.add('hidden');
       }
     }
@@ -1120,7 +1396,7 @@
 
     // ==================== INITIALIZE ====================
     function renderAll() {
-      renderCover();
+      renderCoverAndKeepsake();
       renderChecklist();
       renderHantaran();
       renderBudget();
